@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Flotta – VIP Transfer Services Kft.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black:#050507; --dark:#111217;
+            --gold:#d2a353; --gold-light:#f3d49a;
+            --white:#f5f5f5; --grey:#b3b3b3;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:"Lato",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+            background:radial-gradient(circle at top,#2b2b35 0%,#050507 55%,#000 100%);
+            color:var(--white); line-height:1.6;
+        }
+        a{text-decoration:none;color:inherit;}
+        h1,h2,h3{font-family:"Playfair Display",serif;}
+        header{
+            position:sticky;top:0;z-index:100;
+            background:rgba(5,5,7,0.96);
+            border-bottom:1px solid rgba(210,163,83,0.3);
+            backdrop-filter:blur(16px);
+        }
+        .nav-container{
+            max-width:1180px;margin:0 auto;
+            padding:0.7rem 1.5rem;
+            display:flex;align-items:center;justify-content:space-between;
+            position:relative;
+        }
+        .logo{
+            font-size:1.02rem;letter-spacing:0.18em;
+            text-transform:uppercase;color:var(--gold-light);font-weight:600;
+        }
+        nav ul{list-style:none;display:flex;gap:1.8rem;font-size:0.9rem;}
+        nav li a{
+            text-transform:uppercase;letter-spacing:0.12em;
+            font-weight:500;color:var(--grey);position:relative;font-size:0.8rem;
+        }
+        nav li a::after{
+            content:"";position:absolute;left:0;bottom:-0.4rem;
+            width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+            transition:width 0.3s ease;
+        }
+        nav li a:hover{color:var(--gold-light);}
+        nav li a:hover::after{width:100%;}
+
+        .menu-toggle{
+            display:none;
+            background:none;
+            border:none;
+            color:var(--gold-light);
+            font-size:1.6rem;
+            cursor:pointer;
+        }
+
+        .section{
+            max-width:1180px;margin:0 auto;
+            padding:3rem 1.5rem 2.5rem;
+        }
+        .section-header{
+            display:flex;align-items:baseline;justify-content:space-between;
+            gap:1rem;margin-bottom:1.8rem;
+        }
+        .section-title{
+            font-size:1.1rem;letter-spacing:0.18em;
+            text-transform:uppercase;color:var(--gold-light);
+        }
+        .section-subtitle{
+            font-size:0.85rem;color:var(--grey);max-width:32rem;
+        }
+
+        .fleet-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:1.4rem;font-size:0.9rem;
+        }
+        .card{
+            background:radial-gradient(circle at top,rgba(255,255,255,0.05) 0%,rgba(0,0,0,0.96) 60%);
+            border-radius:18px;padding:1.1rem 1.1rem 1.2rem;
+            border:1px solid rgba(255,255,255,0.06);
+        }
+        .card h3{font-size:1rem;margin-bottom:0.35rem;color:var(--gold-light);}
+        .card small{
+            font-size:0.75rem;text-transform:uppercase;
+            letter-spacing:0.16em;color:var(--grey);
+        }
+        .card ul{margin-top:0.6rem;margin-left:1rem;}
+        .card li{margin-bottom:0.25rem;}
+
+        .interior-image{
+            margin-top:0.7rem;
+            width:100%;
+            border-radius:12px;
+            display:block;
+            border:1px solid rgba(255,255,255,0.12);
+            box-shadow:0 16px 32px rgba(0,0,0,0.8);
+        }
+        .interior-caption{
+            font-size:0.8rem;
+            margin-top:0.4rem;
+            color:var(--grey);
+        }
+
+        /* V-Class több képes galéria */
+        .interior-gallery{
+            margin-top:0.7rem;
+            display:flex;
+            flex-direction:column;
+            gap:0.9rem;
+        }
+        .interior-gallery .interior-image{
+            margin-top:0;
+        }
+
+        footer{
+            border-top:1px solid rgba(255,255,255,0.05);
+            padding:1.3rem 1.5rem 1.6rem;
+            font-size:0.78rem;color:var(--grey);text-align:center;
+        }
+
+        @media(max-width:720px){
+            nav ul{display:none;}
+            .menu-toggle{
+                display:block;
+            }
+            nav ul.show{
+                display:flex;
+                position:absolute;
+                top:100%;
+                right:0;
+                left:0;
+                background:rgba(5,5,7,0.98);
+                padding:0.8rem 1.1rem 1.2rem;
+                flex-direction:column;
+                gap:0.9rem;
+                border-bottom:1px solid rgba(210,163,83,0.3);
+            }
+            .section{padding-inline:1.1rem;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">VIP TRANSFER SERVICES KFT.</div>
+
+        <button class="menu-toggle" aria-label="Menü megnyitása">☰</button>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Főoldal</a></li>
+                <li><a href="rolunk.html">Rólunk</a></li>
+                <li><a href="flotta.html">Flotta</a></li>
+                <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+                <li><a href="dijazas.html">Díjazás</a></li>
+                <li><a href="foglalas.html">Foglalás</a></li>
+                <li><a href="kapcsolat.html">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">Flotta</div>
+            <div class="section-subtitle">
+                Prémium felszereltségű Mercedes-Benz járművek – külső és belső megjelenésükben is a legmagasabb szintet képviselik.
+            </div>
+        </div>
+
+        <div class="fleet-grid">
+            <!-- V-Class kártya 4 képpel -->
+            <div class="card">
+                <small>Business Van</small>
+                <h3>Mercedes-Benz V-Class (2024)</h3>
+                <ul>
+                    <li>VIP 6–7 személyes kisbusz</li>
+                    <li>Dönthető és forgatható bőr ülések</li>
+                    <li>Háromzónás klíma, hangulatvilágítás</li>
+                    <li>USB és 230 V csatlakozók, ingyenes Wi-Fi</li>
+                    <li>Prémium hangrendszer és tágas csomagtér</li>
+                </ul>
+                <p style="font-size:0.82rem; margin-top:0.6rem;">
+                    További információ: Mercedes V-Class áttekintés
+                </p>
+
+                <div class="interior-gallery">
+                    <div>
+                        <img src="vclass-1.jpg" alt="Mercedes-Benz V-Class belső tér 1" class="interior-image">
+                        <div class="interior-caption">
+                            Tágas VIP utastér dönthető és forgatható ülésekkel.
+                        </div>
+                    </div>
+
+                    <div>
+                        <img src="vclass-2.jpg" alt="Mercedes-Benz V-Class belső tér 2" class="interior-image">
+                        <div class="interior-caption">
+                            Háromzónás klíma és hangulatvilágítás a hosszabb utakhoz is.
+                        </div>
+                    </div>
+
+                    <div>
+                        <img src="vclass-3.jpg" alt="Mercedes-Benz V-Class belső tér 3" class="interior-image">
+                        <div class="interior-caption">
+                            Tágas csomagtér üzleti utakhoz és repülőtéri transzferekhez.
+                        </div>
+                    </div>
+
+                    <div>
+                        <img src="vclass-4.jpg" alt="Mercedes-Benz V-Class belső tér 4" class="interior-image">
+                        <div class="interior-caption">
+                            Modern, letisztult kabin, amely a kényelmet és diszkréciót szolgálja.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S-Class kártya változatlanul -->
+            <div class="card">
+                <small>Luxury Sedan</small>
+                <h3>Mercedes-Benz S-Class</h3>
+                <ul>
+                    <li>3–4 utas részére</li>
+                    <li>Prémium bőr és fa burkolatok</li>
+                    <li>Masszázsfunkciós, szellőztetett ülések</li>
+                    <li>Extra lábtér, Burmester hangrendszer</li>
+                    <li>Panorámatető, kiemelkedő komfort</li>
+                </ul>
+                <p style="font-size:0.82rem; margin-top:0.6rem;">
+                    További információ: Mercedes S-Class áttekintés
+                </p>
+                <img src="sclass-interior.jpg" alt="Mercedes-Benz S-Class belső tér" class="interior-image">
+                <div class="interior-caption">
+                    Letisztult, exkluzív limuzinbelső, ahol a csend, a kényelem és a technológia egyszerre támogatja az utasok kényelmét.
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span> VIP Transfer Services Kft. – Prémium személyszállítás Mercedes járművekkel.
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navList = document.querySelector('nav ul');
+
+    if (toggleBtn && navList) {
+        toggleBtn.addEventListener('click', () => {
+            navList.classList.toggle('show');
+        });
+    }
+</script>
+
+</body>
+</html>

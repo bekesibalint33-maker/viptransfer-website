@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Kapcsolat – VIP Transfer Services Kft.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root{--black:#050507;--dark:#111217;--gold:#d2a353;--gold-light:#f3d49a;--white:#f5f5f5;--grey:#b3b3b3;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:"Lato",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+            background:radial-gradient(circle at top,#2b2b35 0%,#050507 55%,#000 100%);
+            color:var(--white);line-height:1.6;
+        }
+        a{text-decoration:none;color:inherit;}
+        h1,h2,h3{font-family:"Playfair Display",serif;}
+        header{
+            position:sticky;top:0;z-index:100;
+            background:rgba(5,5,7,0.96);
+            border-bottom:1px solid rgba(210,163,83,0.3);
+            backdrop-filter:blur(16px);
+        }
+        .nav-container{
+            max-width:1180px;margin:0 auto;
+            padding:0.7rem 1.5rem;
+            display:flex;align-items:center;justify-content:space-between;
+            position:relative;
+        }
+        .logo{
+            font-size:1.02rem;letter-spacing:0.18em;
+            text-transform:uppercase;color:var(--gold-light);font-weight:600;
+        }
+        nav ul{list-style:none;display:flex;gap:1.8rem;font-size:0.9rem;}
+        nav li a{
+            text-transform:uppercase;letter-spacing:0.12em;
+            font-weight:500;color:var(--grey);position:relative;font-size:0.8rem;
+        }
+        nav li a::after{
+            content:"";position:absolute;left:0;bottom:-0.4rem;
+            width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+            transition:width 0.3s ease;
+        }
+        nav li a:hover{color:var(--gold-light);}
+        nav li a:hover::after{width:100%;}
+
+        .menu-toggle{
+            display:none;
+            background:none;
+            border:none;
+            color:var(--gold-light);
+            font-size:1.6rem;
+            cursor:pointer;
+        }
+
+        .section{
+            max-width:1180px;margin:0 auto;
+            padding:3rem 1.5rem 2.5rem;
+        }
+        .section-header{
+            display:flex;align-items:baseline;justify-content:space-between;
+            gap:1rem;margin-bottom:1.8rem;
+        }
+        .section-title{
+            font-size:1.1rem;letter-spacing:0.18em;
+            text-transform:uppercase;color:var(--gold-light);
+        }
+        .section-subtitle{
+            font-size:0.85rem;color:var(--grey);max-width:32rem;
+        }
+        .contact-layout{
+            display:grid;
+            grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr);
+            gap:1.8rem;font-size:0.9rem;
+        }
+        .contact-block{
+            background:rgba(255,255,255,0.02);
+            border-radius:18px;padding:1.1rem 1.2rem;
+            border:1px solid rgba(210,163,83,0.4);
+        }
+        .contact-block h3{
+            font-size:0.95rem;margin-bottom:0.5rem;color:var(--gold-light);
+        }
+        .contact-item{margin-bottom:0.35rem;}
+        .contact-label{
+            font-size:0.75rem;text-transform:uppercase;
+            letter-spacing:0.16em;color:var(--grey);
+        }
+        .contact-value{font-size:0.9rem;}
+        footer{
+            border-top:1px solid rgba(255,255,255,0.05);
+            padding:1.3rem 1.5rem 1.6rem;
+            font-size:0.78rem;color:var(--grey);text-align:center;
+        }
+        @media(max-width:720px){
+            nav ul{display:none;}
+            .menu-toggle{
+                display:block;
+            }
+            nav ul.show{
+                display:flex;
+                position:absolute;
+                top:100%;
+                right:0;
+                left:0;
+                background:rgba(5,5,7,0.98);
+                padding:0.8rem 1.1rem 1.2rem;
+                flex-direction:column;
+                gap:0.9rem;
+                border-bottom:1px solid rgba(210,163,83,0.3);
+            }
+            .section{padding-inline:1.1rem;}
+            .contact-layout{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">VIP TRANSFER SERVICES KFT.</div>
+
+        <button class="menu-toggle" aria-label="Menü megnyitása">☰</button>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Főoldal</a></li>
+                <li><a href="rolunk.html">Rólunk</a></li>
+                <li><a href="flotta.html">Flotta</a></li>
+                <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+                <li><a href="dijazas.html">Díjazás</a></li>
+                <li><a href="foglalas.html">Foglalás</a></li>
+                <li><a href="kapcsolat.html">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">Kapcsolat és cégadatok</div>
+            <div class="section-subtitle">
+                Foglalás, ajánlatkérés vagy további információ esetén keressen minket bizalommal.
+            </div>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-block">
+                <h3>Elérhetőségek</h3>
+
+                <div class="contact-item">
+                    <div class="contact-label">Telefon</div>
+                    <div class="contact-value">+36 70 628 7950</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-label">E-mail</div>
+                    <div class="contact-value">info@viptransfer.services</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-label">Székhely</div>
+                    <div class="contact-value">
+                        1085 Budapest, József körút 69. Fsz. 1. ajtó
+                    </div>
+                </div>
+
+                <div class="contact-item" style="margin-top:0.6rem;">
+                    <div class="contact-label">Cégjegyzékszám</div>
+                    <div class="contact-value">01-09-434006</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-label">Adószám</div>
+                    <div class="contact-value">32623246-2-42</div>
+                </div>
+            </div>
+
+            <div class="contact-block">
+                <h3>Gyors ajánlatkérés</h3>
+                <p style="font-size:0.85rem; margin-bottom:0.6rem;">
+                    Gyors ajánlatkéréshez kérjük az alábbi adatok megadását e-mailben
+                    vagy telefonon:
+                </p>
+                <ul style="margin-left:1rem; font-size:0.85rem;">
+                    <li>Indulás dátuma és időpontja</li>
+                    <li>Indulási és érkezési cím</li>
+                    <li>Utasok száma, bőröndök száma</li>
+                    <li>Választott jármű (V-Class vagy S-Class)</li>
+                    <li>Speciális igények (extra megállók, kisállat, stb.)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span> VIP Transfer Services Kft. – Prémium személyszállítás Mercedes járművekkel.
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navList = document.querySelector('nav ul');
+
+    if (toggleBtn && navList) {
+        toggleBtn.addEventListener('click', () => {
+            navList.classList.toggle('show');
+        });
+    }
+</script>
+
+</body>
+</html>

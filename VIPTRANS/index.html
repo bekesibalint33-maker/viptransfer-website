@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>VIP Transfer Services Kft. – Prémium személyszállítás</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts: Playfair Display + Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #050507;
+            --dark: #111217;
+            --gold: #d2a353;
+            --gold-light: #f3d49a;
+            --white: #f5f5f5;
+            --grey: #b3b3b3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Lato", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #2b2b35 0%, #050507 55%, #000000 100%);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1, h2, h3 {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* HEADER / NAV */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 5, 7, 0.96);
+            border-bottom: 1px solid rgba(210, 163, 83, 0.3);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.02rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.9rem;
+        }
+
+        nav li a {
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 500;
+            color: var(--grey);
+            position: relative;
+            font-size: 0.8rem;
+        }
+
+        nav li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.4rem;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: width 0.3s ease;
+        }
+
+        nav li a:hover {
+            color: var(--gold-light);
+        }
+
+        nav li a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobil menü gomb */
+
+        .menu-toggle{
+            display:none;
+            background:none;
+            border:none;
+            color:var(--gold-light);
+            font-size:1.6rem;
+            cursor:pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-text small {
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+        }
+
+        .hero-text h1 {
+            margin-top: 0.75rem;
+            font-size: clamp(2rem, 3vw + 1rem, 2.9rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 span {
+            color: var(--gold-light);
+        }
+
+        .hero-text p {
+            margin-top: 1.2rem;
+            max-width: 34rem;
+            font-size: 0.98rem;
+            color: #dddddd;
+        }
+
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 0.8rem 1.9rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #1b1205;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: rgba(243, 212, 154, 0.4);
+            color: var(--gold-light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(243, 212, 154, 0.12);
+        }
+
+        .hero-note {
+            margin-top: 1.4rem;
+            font-size: 0.78rem;
+            color: var(--grey);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            background: radial-gradient(circle at top, rgba(255,255,255,0.06) 0, rgba(0,0,0,0.98) 65%);
+            border-radius: 24px;
+            border: 1px solid rgba(210, 163, 83, 0.35);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            padding: 1.4rem 1.2rem 1.4rem;
+        }
+
+        .car-cards {
+            display: flex;
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .car-card {
+            position: relative;
+            flex: 1;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.9) 60%);
+            border-radius: 20px;
+            padding: 1rem 1rem 1.1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .car-card h3 {
+            font-size: 0.95rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .car-card p {
+            font-size: 0.8rem;
+            color: #e2e2e2;
+        }
+
+        .car-tag {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.9rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(210, 163, 83, 0.6);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .car-image {
+            margin-top: 0.7rem;
+            height: 110px;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            border-radius: 12px;
+            box-shadow: 0 14px 26px rgba(0,0,0,0.8);
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 1.3rem 1.5rem 1.6rem;
+            font-size: 0.78rem;
+            color: var(--grey);
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual {
+                margin-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 720px) {
+            nav ul {
+                display: none;
+            }
+
+            .menu-toggle{
+                display:block;
+            }
+
+            nav ul.show{
+                display:flex;
+                position:absolute;
+                top:100%;
+                right:0;
+                left:0;
+                background:rgba(5,5,7,0.98);
+                padding:0.8rem 1.1rem 1.2rem;
+                flex-direction:column;
+                gap:0.9rem;
+                border-bottom:1px solid rgba(210,163,83,0.3);
+            }
+
+            .hero {
+                padding-top: 2rem;
+                padding-inline: 1.1rem;
+            }
+
+            .car-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">VIP TRANSFER SERVICES KFT.</div>
+
+        <button class="menu-toggle" aria-label="Menü megnyitása">☰</button>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Főoldal</a></li>
+                <li><a href="rolunk.html">Rólunk</a></li>
+                <li><a href="flotta.html">Flotta</a></li>
+                <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+                <li><a href="dijazas.html">Díjazás</a></li>
+                <li><a href="foglalas.html">Foglalás</a></li>
+                <li><a href="kapcsolat.html">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <small>Prémium személyszállítás</small>
+            <h1>Személyszállítás prémium kategóriás <span>Mercedes V-Class</span> és <span>S-Class</span> járművekkel.</h1>
+            <p>
+                A VIP Transfer Services Kft. prémium Mercedes járművekkel (V-Class, S-Class)
+                nyújt diszkrét, biztonságos és kényelmes személyszállítást belföldi és
+                nemzetközi viszonylatban egyaránt.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="foglalas.html" class="btn-primary">Ajánlatkérés</a>
+                <a href="flotta.html" class="btn-secondary">Flottánk</a>
+            </div>
+
+            <div class="hero-note">
+                Egyedi igényekre szabott transzfer, protokollárisan képzett sofőrökkel
+                és prémium felszereltségű Mercedes járművekkel.
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="car-cards">
+                <div class="car-card">
+                    <div class="car-tag">Business Van</div>
+                    <h3>Mercedes-Benz V-Class (2024)</h3>
+                    <p>VIP 6–7 személyes kisbusz dönthető és forgatható bőr ülésekkel, háromzónás klímával és tágas csomagtérrel.</p>
+                    <div class="car-image" style="background-image: url('vclass.jpg');"></div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-tag">Luxury Sedan</div>
+                    <h3>Mercedes-Benz S-Class</h3>
+                    <p>Luxus limuzin 3–4 utas részére, extra lábtérrel, masszázsfunkciós ülésekkel és panorámatetővel.</p>
+                    <div class="car-image" style="background-image: url('sclass.jpg');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span> VIP Transfer Services Kft. – Prémium személyszállítás Mercedes járművekkel.
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navList = document.querySelector('nav ul');
+
+    if (toggleBtn && navList) {
+        toggleBtn.addEventListener('click', () => {
+            navList.classList.toggle('show');
+        });
+    }
+</script>
+
+</body>
+</html>
